@@ -1,0 +1,1576 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ShieldLife Insurance — Protection You Can Trust</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;800;900&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --orange:       #F2650A;
+    --orange-light: #FF8C42;
+    --orange-pale:  #FFF0E6;
+    --orange-mid:   #FFD4B3;
+    --black:        #0D0D0D;
+    --black-soft:   #1A1A1A;
+    --black-muted:  #2E2E2E;
+    --white:        #FFFFFF;
+    --off-white:    #FAFAF8;
+    --grey:         #6B6B6B;
+    --grey-light:   #E8E8E8;
+    --radius-sm:    10px;
+    --radius:       18px;
+    --radius-lg:    28px;
+    --font-display: 'Playfair Display', Georgia, serif;
+    --font-body:    'Plus Jakarta Sans', sans-serif;
+    --shadow-sm:    0 2px 12px rgba(242,101,10,0.12);
+    --shadow-md:    0 8px 32px rgba(242,101,10,0.18);
+    --shadow-lg:    0 24px 64px rgba(242,101,10,0.22);
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--white);
+    color: var(--black);
+    font-family: var(--font-body);
+    font-size: 16px;
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+
+  /* ─── SCROLLBAR ─── */
+  ::-webkit-scrollbar { width: 6px; }
+  ::-webkit-scrollbar-track { background: var(--off-white); }
+  ::-webkit-scrollbar-thumb { background: var(--orange-light); border-radius: 99px; }
+
+  /* ─── SKIP LINK ─── */
+  .skip-link {
+    position: absolute; top: -99px; left: 20px;
+    background: var(--orange); color: var(--white);
+    padding: 10px 20px; border-radius: 8px; font-weight: 700;
+    text-decoration: none; z-index: 9999; transition: top 0.2s;
+  }
+  .skip-link:focus { top: 10px; }
+
+  /* ─── TOPBAR ─── */
+  .topbar {
+    background: var(--black);
+    color: var(--orange-mid);
+    font-size: 0.8rem;
+    padding: 8px 60px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+  }
+  .topbar a { color: var(--orange-light); text-decoration: none; transition: color 0.2s; }
+  .topbar a:hover { color: var(--white); }
+  .topbar-left { display: flex; gap: 24px; }
+
+  /* ─── NAVBAR ─── */
+  nav {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(255,255,255,0.96);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border-bottom: 1px solid var(--grey-light);
+    padding: 0 60px;
+    height: 72px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    transition: box-shadow 0.3s;
+  }
+  nav.scrolled { box-shadow: 0 4px 24px rgba(0,0,0,0.08); }
+
+  .nav-logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    text-decoration: none;
+    flex-shrink: 0;
+  }
+  .logo-mark {
+    width: 40px; height: 40px;
+    background: var(--orange);
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.2rem;
+    flex-shrink: 0;
+  }
+  .logo-text {
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-size: 1.35rem;
+    color: var(--black);
+    letter-spacing: -0.02em;
+    line-height: 1;
+  }
+  .logo-text span { color: var(--orange); }
+
+  .nav-links {
+    display: flex;
+    list-style: none;
+    gap: 4px;
+    align-items: center;
+  }
+  .nav-links a {
+    text-decoration: none;
+    color: var(--black-muted);
+    font-weight: 500;
+    font-size: 0.9rem;
+    padding: 8px 16px;
+    border-radius: 8px;
+    transition: all 0.2s;
+    white-space: nowrap;
+  }
+  .nav-links a:hover { color: var(--orange); background: var(--orange-pale); }
+  .nav-links a.active { color: var(--orange); font-weight: 600; }
+
+  .nav-right { display: flex; align-items: center; gap: 12px; flex-shrink: 0; }
+
+  .search-wrap { position: relative; display: flex; align-items: center; }
+  .search-input {
+    background: var(--off-white);
+    border: 1.5px solid var(--grey-light);
+    border-radius: 99px;
+    padding: 9px 18px 9px 38px;
+    font-family: var(--font-body);
+    font-size: 0.87rem;
+    color: var(--black);
+    width: 190px;
+    outline: none;
+    transition: all 0.3s;
+  }
+  .search-input:focus { width: 240px; border-color: var(--orange); box-shadow: 0 0 0 3px rgba(242,101,10,0.12); }
+  .search-input::placeholder { color: var(--grey); }
+  .search-icon { position: absolute; left: 13px; color: var(--grey); pointer-events: none; }
+
+  .search-results-dd {
+    display: none;
+    position: absolute;
+    top: calc(100% + 8px);
+    right: 0;
+    width: 300px;
+    background: var(--white);
+    border: 1px solid var(--grey-light);
+    border-radius: var(--radius);
+    padding: 12px;
+    box-shadow: 0 16px 48px rgba(0,0,0,0.12);
+    z-index: 200;
+  }
+  .search-results-dd.open { display: block; }
+  .search-dd-item {
+    display: flex; align-items: center; gap: 12px;
+    padding: 10px 12px; border-radius: 10px;
+    cursor: pointer; font-size: 0.88rem; color: var(--black-muted);
+    transition: background 0.15s;
+  }
+  .search-dd-item:hover { background: var(--orange-pale); color: var(--orange); }
+  .search-dd-icon { width: 32px; height: 32px; background: var(--orange-pale); border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 1rem; flex-shrink: 0; }
+
+  .btn-nav-outline {
+    border: 1.5px solid var(--orange);
+    color: var(--orange);
+    background: transparent;
+    padding: 9px 20px;
+    border-radius: 99px;
+    font-family: var(--font-body);
+    font-weight: 600;
+    font-size: 0.87rem;
+    cursor: pointer;
+    transition: all 0.2s;
+    white-space: nowrap;
+  }
+  .btn-nav-outline:hover { background: var(--orange-pale); }
+
+  .btn-nav-fill {
+    border: none;
+    background: var(--orange);
+    color: var(--white);
+    padding: 9px 20px;
+    border-radius: 99px;
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 0.87rem;
+    cursor: pointer;
+    transition: all 0.2s;
+    white-space: nowrap;
+  }
+  .btn-nav-fill:hover { background: var(--orange-light); box-shadow: var(--shadow-sm); transform: translateY(-1px); }
+
+  /* HAMBURGER */
+  .hamburger { display: none; flex-direction: column; gap: 5px; background: none; border: none; cursor: pointer; padding: 6px; }
+  .hamburger span { display: block; width: 22px; height: 2px; background: var(--black); border-radius: 2px; transition: all 0.3s; }
+  .hamburger.open span:nth-child(1) { transform: rotate(45deg) translate(5px,5px); }
+  .hamburger.open span:nth-child(2) { opacity: 0; }
+  .hamburger.open span:nth-child(3) { transform: rotate(-45deg) translate(5px,-5px); }
+
+  .mobile-menu {
+    display: none;
+    position: fixed;
+    top: 104px; left: 0; right: 0;
+    background: var(--white);
+    border-bottom: 1px solid var(--grey-light);
+    padding: 24px 32px;
+    flex-direction: column;
+    gap: 4px;
+    z-index: 99;
+    box-shadow: 0 16px 32px rgba(0,0,0,0.08);
+  }
+  .mobile-menu.open { display: flex; }
+  .mobile-menu a { text-decoration: none; color: var(--black); font-weight: 500; padding: 12px; border-radius: 10px; border-bottom: 1px solid var(--grey-light); transition: color 0.2s; }
+  .mobile-menu a:last-child { border-bottom: none; }
+  .mobile-menu a:hover { color: var(--orange); }
+
+  /* ─── HERO ─── */
+  .hero {
+    background: var(--black);
+    position: relative;
+    overflow: hidden;
+    min-height: 92vh;
+    display: flex;
+    align-items: center;
+  }
+
+  .hero-bg-shape {
+    position: absolute;
+    right: -80px; top: -80px;
+    width: 680px; height: 680px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(242,101,10,0.22) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .hero-bg-lines {
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(255,255,255,0.03) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px);
+    background-size: 60px 60px;
+    pointer-events: none;
+  }
+  .hero-circle-1 {
+    position: absolute;
+    width: 500px; height: 500px;
+    border: 1px solid rgba(242,101,10,0.15);
+    border-radius: 50%;
+    right: 10%; top: 50%;
+    transform: translateY(-50%);
+    animation: rotate-slow 30s linear infinite;
+  }
+  .hero-circle-2 {
+    position: absolute;
+    width: 320px; height: 320px;
+    border: 1px solid rgba(242,101,10,0.25);
+    border-radius: 50%;
+    right: 17%; top: 50%;
+    transform: translateY(-50%);
+    animation: rotate-slow 18s linear infinite reverse;
+  }
+  @keyframes rotate-slow { from { transform: translateY(-50%) rotate(0deg); } to { transform: translateY(-50%) rotate(360deg); } }
+
+  .hero-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 100px 60px;
+    display: grid;
+    grid-template-columns: 1fr 420px;
+    gap: 80px;
+    align-items: center;
+    position: relative;
+    z-index: 2;
+    width: 100%;
+  }
+
+  .hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(242,101,10,0.15);
+    border: 1px solid rgba(242,101,10,0.35);
+    border-radius: 99px;
+    padding: 6px 16px 6px 8px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: var(--orange-light);
+    margin-bottom: 28px;
+    width: fit-content;
+    animation: fadeUp 0.6s ease both;
+  }
+  .hero-badge-pill {
+    background: var(--orange);
+    color: var(--white);
+    padding: 3px 10px;
+    border-radius: 99px;
+    font-size: 0.72rem;
+    font-weight: 700;
+  }
+
+  .hero h1 {
+    font-family: var(--font-display);
+    font-size: clamp(2.8rem, 5vw, 4.8rem);
+    font-weight: 900;
+    line-height: 1.05;
+    letter-spacing: -0.025em;
+    color: var(--white);
+    margin-bottom: 24px;
+    animation: fadeUp 0.7s 0.1s ease both;
+  }
+  .hero h1 em { font-style: normal; color: var(--orange); }
+
+  .hero-sub {
+    font-size: 1.05rem;
+    color: rgba(255,255,255,0.6);
+    font-weight: 300;
+    line-height: 1.75;
+    max-width: 480px;
+    margin-bottom: 40px;
+    animation: fadeUp 0.7s 0.2s ease both;
+  }
+
+  .hero-actions {
+    display: flex;
+    gap: 14px;
+    flex-wrap: wrap;
+    margin-bottom: 56px;
+    animation: fadeUp 0.7s 0.3s ease both;
+  }
+
+  .btn-hero-primary {
+    background: var(--orange);
+    color: var(--white);
+    border: none;
+    padding: 16px 36px;
+    border-radius: 99px;
+    font-family: var(--font-display);
+    font-size: 1rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.25s;
+    letter-spacing: 0.01em;
+  }
+  .btn-hero-primary:hover { background: var(--orange-light); transform: translateY(-2px); box-shadow: var(--shadow-lg); }
+
+  .btn-hero-ghost {
+    background: rgba(255,255,255,0.08);
+    color: var(--white);
+    border: 1px solid rgba(255,255,255,0.2);
+    padding: 16px 36px;
+    border-radius: 99px;
+    font-family: var(--font-body);
+    font-size: 1rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.25s;
+  }
+  .btn-hero-ghost:hover { background: rgba(255,255,255,0.14); border-color: rgba(255,255,255,0.35); }
+
+  .hero-stats {
+    display: flex;
+    gap: 40px;
+    animation: fadeUp 0.7s 0.4s ease both;
+  }
+  .hero-stat-val {
+    font-family: var(--font-display);
+    font-size: 2rem;
+    font-weight: 900;
+    color: var(--orange);
+    line-height: 1;
+    display: block;
+  }
+  .hero-stat-label {
+    font-size: 0.78rem;
+    color: rgba(255,255,255,0.45);
+    font-weight: 500;
+    margin-top: 4px;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    display: block;
+  }
+
+  /* HERO QUOTE CARD */
+  .hero-card {
+    background: var(--white);
+    border-radius: var(--radius-lg);
+    padding: 36px;
+    position: relative;
+    animation: fadeUp 0.8s 0.35s ease both;
+    box-shadow: 0 32px 80px rgba(0,0,0,0.4);
+  }
+  .hero-card-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 28px;
+  }
+  .hero-card-icon {
+    width: 44px; height: 44px;
+    background: var(--orange-pale);
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.3rem;
+  }
+  .hero-card-title { font-family: var(--font-display); font-size: 1.1rem; font-weight: 800; color: var(--black); }
+  .hero-card-sub { font-size: 0.78rem; color: var(--grey); }
+
+  .quote-form { display: flex; flex-direction: column; gap: 14px; }
+  .qf-label { font-size: 0.78rem; font-weight: 700; color: var(--black-muted); text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 4px; display: block; }
+  .qf-select, .qf-input {
+    width: 100%;
+    background: var(--off-white);
+    border: 1.5px solid var(--grey-light);
+    border-radius: 10px;
+    padding: 12px 16px;
+    font-family: var(--font-body);
+    font-size: 0.9rem;
+    color: var(--black);
+    outline: none;
+    transition: border-color 0.2s, box-shadow 0.2s;
+    cursor: pointer;
+    appearance: none;
+  }
+  .qf-select:focus, .qf-input:focus { border-color: var(--orange); box-shadow: 0 0 0 3px rgba(242,101,10,0.12); }
+  .qf-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .btn-quote {
+    width: 100%;
+    background: var(--orange);
+    color: var(--white);
+    border: none;
+    padding: 14px;
+    border-radius: 12px;
+    font-family: var(--font-display);
+    font-size: 1rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.2s;
+    margin-top: 4px;
+  }
+  .btn-quote:hover { background: var(--orange-light); box-shadow: var(--shadow-md); transform: translateY(-1px); }
+  .quote-trust { display: flex; align-items: center; gap: 8px; justify-content: center; margin-top: 14px; }
+  .quote-trust-text { font-size: 0.75rem; color: var(--grey); }
+  .quote-trust svg { color: var(--orange); }
+
+  @keyframes fadeUp { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: translateY(0); } }
+
+  /* ─── TRUST STRIP ─── */
+  .trust-strip {
+    background: var(--orange-pale);
+    border-top: 1px solid var(--orange-mid);
+    border-bottom: 1px solid var(--orange-mid);
+    padding: 20px 60px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    flex-wrap: wrap;
+  }
+  .trust-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--black-muted);
+    white-space: nowrap;
+  }
+  .trust-item svg { color: var(--orange); }
+
+  /* ─── SECTIONS ─── */
+  .section { padding: 100px 60px; max-width: 1200px; margin: 0 auto; }
+  .section-label {
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--orange);
+    margin-bottom: 12px;
+  }
+  .section-title {
+    font-family: var(--font-display);
+    font-size: clamp(2rem, 4vw, 3rem);
+    font-weight: 900;
+    letter-spacing: -0.025em;
+    line-height: 1.08;
+    color: var(--black);
+    margin-bottom: 16px;
+  }
+  .section-sub { color: var(--grey); max-width: 500px; line-height: 1.75; font-weight: 400; margin-bottom: 60px; }
+
+  /* ─── PRODUCTS ─── */
+  .products-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 20px;
+  }
+  .product-card {
+    background: var(--white);
+    border: 1.5px solid var(--grey-light);
+    border-radius: var(--radius-lg);
+    padding: 36px 32px;
+    transition: all 0.3s;
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+  }
+  .product-card::after {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    height: 4px;
+    background: var(--orange);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.3s;
+    border-radius: 0 0 var(--radius-lg) var(--radius-lg);
+  }
+  .product-card:hover { border-color: var(--orange-light); box-shadow: var(--shadow-md); transform: translateY(-6px); }
+  .product-card:hover::after { transform: scaleX(1); }
+  .product-card.featured {
+    background: var(--black);
+    border-color: var(--black);
+    color: var(--white);
+  }
+  .product-card.featured::after { background: var(--orange-light); }
+  .product-card.featured:hover { border-color: var(--orange); }
+
+  .product-icon {
+    width: 56px; height: 56px;
+    border-radius: 16px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.6rem;
+    margin-bottom: 24px;
+    transition: transform 0.3s;
+  }
+  .product-card:hover .product-icon { transform: scale(1.1) rotate(-4deg); }
+  .product-icon-default { background: var(--orange-pale); }
+  .product-icon-featured { background: rgba(242,101,10,0.2); }
+
+  .product-badge {
+    position: absolute;
+    top: 20px; right: 20px;
+    background: var(--orange);
+    color: var(--white);
+    font-size: 0.68rem;
+    font-weight: 700;
+    padding: 4px 10px;
+    border-radius: 99px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+
+  .product-title {
+    font-family: var(--font-display);
+    font-size: 1.25rem;
+    font-weight: 800;
+    margin-bottom: 10px;
+    letter-spacing: -0.01em;
+  }
+  .product-desc { font-size: 0.88rem; line-height: 1.65; color: var(--grey); margin-bottom: 24px; }
+  .product-card.featured .product-desc { color: rgba(255,255,255,0.55); }
+
+  .product-features { list-style: none; display: flex; flex-direction: column; gap: 8px; margin-bottom: 28px; }
+  .product-features li {
+    display: flex; align-items: center; gap: 8px;
+    font-size: 0.85rem; font-weight: 500; color: var(--black-muted);
+  }
+  .product-card.featured .product-features li { color: rgba(255,255,255,0.75); }
+  .product-features li::before {
+    content: '✓';
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 20px; height: 20px;
+    background: var(--orange-pale);
+    color: var(--orange);
+    border-radius: 50%;
+    font-size: 0.7rem;
+    font-weight: 800;
+    flex-shrink: 0;
+  }
+  .product-card.featured .product-features li::before { background: rgba(242,101,10,0.25); }
+
+  .product-from { font-size: 0.78rem; color: var(--grey); margin-bottom: 4px; }
+  .product-price { font-family: var(--font-display); font-size: 1.8rem; font-weight: 900; color: var(--orange); }
+  .product-card.featured .product-price { color: var(--orange-light); }
+  .product-price span { font-size: 0.9rem; font-weight: 400; font-family: var(--font-body); color: var(--grey); }
+
+  .btn-product {
+    width: 100%;
+    padding: 13px;
+    border-radius: 12px;
+    font-family: var(--font-body);
+    font-weight: 600;
+    font-size: 0.9rem;
+    cursor: pointer;
+    transition: all 0.2s;
+    margin-top: 20px;
+    border: none;
+  }
+  .btn-product-default { background: var(--orange-pale); color: var(--orange); }
+  .btn-product-default:hover { background: var(--orange); color: var(--white); }
+  .btn-product-featured { background: var(--orange); color: var(--white); }
+  .btn-product-featured:hover { background: var(--orange-light); box-shadow: var(--shadow-sm); }
+
+  /* ─── HOW IT WORKS ─── */
+  .how-section { background: var(--off-white); padding: 100px 0; }
+  .how-inner { max-width: 1200px; margin: 0 auto; padding: 0 60px; }
+  .steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 0; position: relative; margin-top: 60px; }
+  .steps::before {
+    content: '';
+    position: absolute;
+    top: 36px; left: 8%; right: 8%;
+    height: 2px;
+    background: linear-gradient(90deg, var(--orange-mid), var(--orange), var(--orange-mid));
+  }
+  .step { text-align: center; padding: 0 24px; position: relative; }
+  .step-num {
+    width: 72px; height: 72px;
+    border-radius: 50%;
+    background: var(--white);
+    border: 3px solid var(--orange);
+    display: flex; align-items: center; justify-content: center;
+    margin: 0 auto 24px;
+    font-family: var(--font-display);
+    font-size: 1.5rem;
+    font-weight: 900;
+    color: var(--orange);
+    position: relative;
+    z-index: 1;
+    transition: all 0.3s;
+  }
+  .step:hover .step-num { background: var(--orange); color: var(--white); transform: scale(1.1); }
+  .step-title { font-family: var(--font-display); font-weight: 800; font-size: 1.1rem; margin-bottom: 10px; color: var(--black); }
+  .step-text { font-size: 0.87rem; color: var(--grey); line-height: 1.65; }
+
+  /* ─── TESTIMONIALS ─── */
+  .testimonials-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; }
+  .testimonial-card {
+    background: var(--white);
+    border: 1.5px solid var(--grey-light);
+    border-radius: var(--radius-lg);
+    padding: 32px;
+    transition: all 0.3s;
+  }
+  .testimonial-card:hover { border-color: var(--orange-mid); box-shadow: var(--shadow-sm); }
+  .testimonial-stars { display: flex; gap: 4px; margin-bottom: 16px; }
+  .star { color: var(--orange); font-size: 1rem; }
+  .testimonial-text { font-size: 0.92rem; line-height: 1.75; color: var(--black-muted); margin-bottom: 20px; font-style: italic; }
+  .testimonial-author { display: flex; align-items: center; gap: 12px; }
+  .author-avatar {
+    width: 42px; height: 42px;
+    border-radius: 50%;
+    background: var(--orange-pale);
+    border: 2px solid var(--orange-mid);
+    display: flex; align-items: center; justify-content: center;
+    font-weight: 700;
+    font-size: 0.9rem;
+    color: var(--orange);
+    flex-shrink: 0;
+  }
+  .author-name { font-weight: 700; font-size: 0.9rem; color: var(--black); }
+  .author-info { font-size: 0.78rem; color: var(--grey); }
+
+  /* ─── STATS STRIP ─── */
+  .stats-section {
+    background: var(--orange);
+    padding: 72px 60px;
+  }
+  .stats-inner { max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: repeat(4, 1fr); gap: 40px; }
+  .stat { text-align: center; }
+  .stat-val { font-family: var(--font-display); font-size: 3rem; font-weight: 900; color: var(--white); line-height: 1; display: block; }
+  .stat-label { font-size: 0.82rem; color: rgba(255,255,255,0.7); font-weight: 600; text-transform: uppercase; letter-spacing: 0.1em; margin-top: 8px; display: block; }
+  .stat-divider { width: 1px; background: rgba(255,255,255,0.2); }
+
+  /* ─── FAQ ─── */
+  .faq-list { display: flex; flex-direction: column; gap: 0; max-width: 740px; }
+  .faq-item { border-bottom: 1px solid var(--grey-light); }
+  .faq-trigger {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 22px 0;
+    background: none;
+    border: none;
+    cursor: pointer;
+    font-family: var(--font-body);
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--black);
+    text-align: left;
+    gap: 20px;
+    transition: color 0.2s;
+  }
+  .faq-trigger:hover { color: var(--orange); }
+  .faq-icon {
+    width: 28px; height: 28px;
+    border-radius: 50%;
+    background: var(--orange-pale);
+    color: var(--orange);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.1rem;
+    flex-shrink: 0;
+    transition: all 0.3s;
+    font-weight: 300;
+    line-height: 1;
+  }
+  .faq-item.open .faq-icon { background: var(--orange); color: var(--white); transform: rotate(45deg); }
+  .faq-answer {
+    max-height: 0;
+    overflow: hidden;
+    font-size: 0.9rem;
+    color: var(--grey);
+    line-height: 1.75;
+    transition: max-height 0.4s cubic-bezier(0.16,1,0.3,1), padding 0.3s;
+    padding-bottom: 0;
+  }
+  .faq-item.open .faq-answer { max-height: 300px; padding-bottom: 20px; }
+
+  /* ─── CTA STRIP ─── */
+  .cta-section {
+    background: var(--black);
+    padding: 100px 60px;
+    position: relative;
+    overflow: hidden;
+  }
+  .cta-glow {
+    position: absolute;
+    width: 500px; height: 500px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(242,101,10,0.25) 0%, transparent 65%);
+    right: -100px; top: 50%;
+    transform: translateY(-50%);
+    pointer-events: none;
+  }
+  .cta-inner { max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: 1fr auto; gap: 60px; align-items: center; position: relative; z-index: 1; }
+  .cta-title { font-family: var(--font-display); font-size: clamp(2rem, 4vw, 3.2rem); font-weight: 900; color: var(--white); letter-spacing: -0.025em; margin-bottom: 14px; }
+  .cta-title em { font-style: normal; color: var(--orange); }
+  .cta-sub { color: rgba(255,255,255,0.5); font-size: 0.95rem; line-height: 1.7; font-weight: 300; }
+  .cta-buttons { display: flex; flex-direction: column; gap: 12px; align-items: flex-end; }
+
+  .btn-cta-main { background: var(--orange); color: var(--white); border: none; padding: 16px 36px; border-radius: 12px; font-family: var(--font-display); font-size: 1rem; font-weight: 700; cursor: pointer; transition: all 0.2s; white-space: nowrap; }
+  .btn-cta-main:hover { background: var(--orange-light); transform: translateY(-2px); box-shadow: var(--shadow-md); }
+  .btn-cta-ghost { background: transparent; color: rgba(255,255,255,0.6); border: 1px solid rgba(255,255,255,0.15); padding: 14px 36px; border-radius: 12px; font-family: var(--font-body); font-size: 0.9rem; font-weight: 500; cursor: pointer; transition: all 0.2s; white-space: nowrap; }
+  .btn-cta-ghost:hover { border-color: rgba(255,255,255,0.35); color: var(--white); }
+
+  /* ─── FOOTER ─── */
+  .footer-main {
+    background: var(--black-soft);
+    padding: 80px 60px 40px;
+  }
+  .footer-grid {
+    max-width: 1200px; margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1.8fr 1fr 1fr 1fr;
+    gap: 60px;
+    margin-bottom: 60px;
+  }
+  .footer-brand .logo-text { color: var(--white); font-size: 1.4rem; }
+  .footer-brand-desc { color: rgba(255,255,255,0.4); font-size: 0.85rem; line-height: 1.7; margin-top: 16px; max-width: 280px; }
+  .footer-social { display: flex; gap: 10px; margin-top: 24px; }
+  .social-btn {
+    width: 36px; height: 36px;
+    border-radius: 10px;
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(255,255,255,0.1);
+    color: rgba(255,255,255,0.5);
+    display: flex; align-items: center; justify-content: center;
+    cursor: pointer;
+    font-size: 0.85rem;
+    transition: all 0.2s;
+    text-decoration: none;
+  }
+  .social-btn:hover { background: var(--orange); border-color: var(--orange); color: var(--white); }
+
+  .footer-col-title { font-family: var(--font-display); font-weight: 800; font-size: 0.95rem; color: var(--white); margin-bottom: 20px; }
+  .footer-links { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+  .footer-links a { text-decoration: none; color: rgba(255,255,255,0.4); font-size: 0.87rem; transition: color 0.2s; }
+  .footer-links a:hover { color: var(--orange-light); }
+
+  .footer-bottom {
+    max-width: 1200px; margin: 0 auto;
+    padding-top: 32px;
+    border-top: 1px solid rgba(255,255,255,0.08);
+    display: flex; justify-content: space-between; align-items: center;
+    gap: 20px; flex-wrap: wrap;
+  }
+  .footer-bottom-left { color: rgba(255,255,255,0.3); font-size: 0.82rem; }
+  .footer-bottom-links { display: flex; gap: 20px; }
+  .footer-bottom-links a { color: rgba(255,255,255,0.3); text-decoration: none; font-size: 0.82rem; transition: color 0.2s; }
+  .footer-bottom-links a:hover { color: var(--white); }
+
+  /* ─── MODAL ─── */
+  .modal-overlay {
+    position: fixed; inset: 0;
+    background: rgba(0,0,0,0.7);
+    backdrop-filter: blur(8px);
+    z-index: 300;
+    display: flex; align-items: center; justify-content: center;
+    opacity: 0; pointer-events: none;
+    transition: opacity 0.25s;
+  }
+  .modal-overlay.open { opacity: 1; pointer-events: all; }
+  .modal {
+    background: var(--white);
+    border-radius: var(--radius-lg);
+    padding: 48px;
+    max-width: 480px; width: 90%;
+    transform: scale(0.95) translateY(16px);
+    transition: all 0.3s;
+    position: relative;
+  }
+  .modal-overlay.open .modal { transform: scale(1) translateY(0); }
+  .modal-close {
+    position: absolute; top: 18px; right: 18px;
+    background: var(--grey-light); border: none;
+    width: 32px; height: 32px; border-radius: 8px;
+    cursor: pointer; color: var(--grey); font-size: 1rem;
+    transition: all 0.2s;
+  }
+  .modal-close:hover { background: var(--orange); color: var(--white); }
+  .modal-icon { width: 56px; height: 56px; background: var(--orange-pale); border-radius: 16px; display: flex; align-items: center; justify-content: center; font-size: 1.6rem; margin-bottom: 20px; }
+  .modal-title { font-family: var(--font-display); font-size: 1.5rem; font-weight: 900; color: var(--black); margin-bottom: 8px; }
+  .modal-sub { color: var(--grey); font-size: 0.9rem; line-height: 1.65; margin-bottom: 28px; }
+  .modal-form { display: flex; flex-direction: column; gap: 14px; }
+  .ml { font-size: 0.78rem; font-weight: 700; color: var(--black-muted); text-transform: uppercase; letter-spacing: 0.06em; display: block; margin-bottom: 5px; }
+  .mi { width: 100%; background: var(--off-white); border: 1.5px solid var(--grey-light); border-radius: 10px; padding: 12px 16px; font-family: var(--font-body); font-size: 0.92rem; color: var(--black); outline: none; transition: border-color 0.2s, box-shadow 0.2s; }
+  .mi:focus { border-color: var(--orange); box-shadow: 0 0 0 3px rgba(242,101,10,0.12); }
+  .btn-modal { background: var(--orange); color: var(--white); border: none; width: 100%; padding: 14px; border-radius: 12px; font-family: var(--font-display); font-size: 1rem; font-weight: 700; cursor: pointer; transition: all 0.2s; margin-top: 6px; }
+  .btn-modal:hover { background: var(--orange-light); transform: translateY(-1px); box-shadow: var(--shadow-sm); }
+
+  /* ─── SCROLL REVEAL ─── */
+  .reveal { opacity: 0; transform: translateY(28px); transition: opacity 0.7s cubic-bezier(0.16,1,0.3,1), transform 0.7s cubic-bezier(0.16,1,0.3,1); }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+  .reveal-delay-1 { transition-delay: 0.1s; }
+  .reveal-delay-2 { transition-delay: 0.2s; }
+  .reveal-delay-3 { transition-delay: 0.3s; }
+
+  /* ─── RESPONSIVE ─── */
+  @media (max-width: 900px) {
+    .topbar, .trust-strip { padding: 12px 24px; }
+    nav { padding: 0 24px; }
+    .nav-links, .btn-nav-outline { display: none; }
+    .hamburger { display: flex; }
+    .hero-inner { grid-template-columns: 1fr; padding: 80px 24px 60px; }
+    .hero-card { display: none; }
+    .section { padding: 60px 24px; }
+    .how-inner { padding: 0 24px; }
+    .steps::before { display: none; }
+    .stats-inner { grid-template-columns: 1fr 1fr; gap: 32px; }
+    .stat-divider { display: none; }
+    .stats-section { padding: 60px 24px; }
+    .cta-inner { grid-template-columns: 1fr; gap: 32px; }
+    .cta-buttons { align-items: flex-start; flex-direction: row; flex-wrap: wrap; }
+    .cta-section { padding: 60px 24px; }
+    .footer-grid { grid-template-columns: 1fr 1fr; gap: 40px; }
+    .footer-main { padding: 60px 24px 32px; }
+    .footer-bottom { padding: 24px 24px 0; }
+    .mobile-menu { top: 104px; }
+  }
+  @media (max-width: 560px) {
+    .stats-inner { grid-template-columns: 1fr 1fr; }
+    .hero-stats { gap: 28px; flex-wrap: wrap; }
+    .footer-grid { grid-template-columns: 1fr; }
+    .topbar-left { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<a class="skip-link" href="#main">Skip to main content</a>
+
+<!-- TOPBAR -->
+<div class="topbar" role="complementary" aria-label="Contact information">
+  <div class="topbar-left">
+    <span>📞 <a href="tel:+18001234567">1-800-123-4567</a></span>
+    <span>📧 <a href="mailto:hello@shieldlife.com">hello@shieldlife.com</a></span>
+  </div>
+  <span>Mon–Fri 8am–8pm · Sat 9am–5pm EAT</span>
+</div>
+
+<!-- NAVBAR -->
+<nav id="mainNav" role="navigation" aria-label="Main navigation">
+  <a href="#" class="nav-logo" aria-label="ShieldLife Insurance Home">
+    <div class="logo-mark" aria-hidden="true">🛡️</div>
+    <span class="logo-text">Shield<span>Life</span></span>
+  </a>
+
+  <ul class="nav-links" role="list">
+    <li><a href="#products" class="active">Our Plans</a></li>
+    <li><a href="#how">How It Works</a></li>
+    <li><a href="#testimonials">Reviews</a></li>
+    <li><a href="#faq">FAQs</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+
+  <div class="nav-right">
+    <div class="search-wrap" role="search">
+      <svg class="search-icon" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+      <input type="search" class="search-input" id="searchInput" placeholder="Search plans…" aria-label="Search insurance plans" autocomplete="off">
+      <div class="search-results-dd" id="searchDd" role="listbox" aria-label="Search suggestions"></div>
+    </div>
+    <button class="btn-nav-outline" onclick="openModal('login')">Log In</button>
+    <button class="btn-nav-fill" onclick="openModal('quote')">Get a Quote</button>
+  </div>
+
+  <button class="hamburger" aria-label="Open mobile menu" aria-expanded="false" onclick="toggleMenu(this)">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<div class="mobile-menu" id="mobileMenu" role="navigation" aria-label="Mobile navigation">
+  <a href="#products" onclick="closeMobile()">Our Plans</a>
+  <a href="#how" onclick="closeMobile()">How It Works</a>
+  <a href="#testimonials" onclick="closeMobile()">Reviews</a>
+  <a href="#faq" onclick="closeMobile()">FAQs</a>
+  <a href="#contact" onclick="closeMobile()">Contact</a>
+</div>
+
+<!-- HERO -->
+<main id="main">
+<section class="hero" aria-label="Hero — ShieldLife Insurance">
+  <div class="hero-bg-lines" aria-hidden="true"></div>
+  <div class="hero-bg-shape" aria-hidden="true"></div>
+  <div class="hero-circle-1" aria-hidden="true"></div>
+  <div class="hero-circle-2" aria-hidden="true"></div>
+
+  <div class="hero-inner">
+    <div class="hero-left">
+      <div class="hero-badge">
+        <span class="hero-badge-pill">NEW</span>
+        Rated #1 in East Africa · 2025
+      </div>
+
+      <h1>
+        Protect what<br>
+        <em>matters most</em><br>
+        to you
+      </h1>
+
+      <p class="hero-sub">
+        Comprehensive insurance coverage designed around your life — health, home, auto, and business — with transparent pricing and instant claims.
+      </p>
+
+      <div class="hero-actions">
+        <button class="btn-hero-primary" onclick="openModal('quote')">Get My Free Quote</button>
+        <button class="btn-hero-ghost" onclick="document.getElementById('how').scrollIntoView({behavior:'smooth'})">See How It Works</button>
+      </div>
+
+      <div class="hero-stats" role="list" aria-label="Key statistics">
+        <div role="listitem">
+          <span class="hero-stat-val">500K+</span>
+          <span class="hero-stat-label">Policies Active</span>
+        </div>
+        <div role="listitem">
+          <span class="hero-stat-val">98.4%</span>
+          <span class="hero-stat-label">Claims Paid</span>
+        </div>
+        <div role="listitem">
+          <span class="hero-stat-val">24 hrs</span>
+          <span class="hero-stat-label">Avg. Claim Time</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- QUICK QUOTE CARD -->
+    <div class="hero-card" aria-label="Quick quote calculator">
+      <div class="hero-card-header">
+        <div class="hero-card-icon" aria-hidden="true">⚡</div>
+        <div>
+          <p class="hero-card-title">Quick Quote</p>
+          <p class="hero-card-sub">Get your price in 60 seconds</p>
+        </div>
+      </div>
+
+      <div class="quote-form">
+        <div>
+          <label class="qf-label" for="qf-type">Coverage Type</label>
+          <select class="qf-select" id="qf-type" aria-required="true">
+            <option value="">Select a plan…</option>
+            <option>Health Insurance</option>
+            <option>Life Insurance</option>
+            <option>Auto Insurance</option>
+            <option>Home Insurance</option>
+            <option>Business Insurance</option>
+          </select>
+        </div>
+        <div class="qf-row">
+          <div>
+            <label class="qf-label" for="qf-age">Your Age</label>
+            <input type="number" class="qf-input" id="qf-age" placeholder="e.g. 32" min="18" max="80" aria-required="true">
+          </div>
+          <div>
+            <label class="qf-label" for="qf-dep">Dependants</label>
+            <select class="qf-select" id="qf-dep">
+              <option>Just me</option>
+              <option>Me + Spouse</option>
+              <option>Family of 3</option>
+              <option>Family of 4+</option>
+            </select>
+          </div>
+        </div>
+        <div>
+          <label class="qf-label" for="qf-sum">Sum Assured (KES)</label>
+          <select class="qf-select" id="qf-sum">
+            <option>500,000</option>
+            <option>1,000,000</option>
+            <option>2,000,000</option>
+            <option>5,000,000+</option>
+          </select>
+        </div>
+        <button class="btn-quote" onclick="simulateQuote(this)">Calculate My Premium →</button>
+        <div class="quote-trust" aria-label="Trust indicator">
+          <svg width="14" height="14" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true" style="color:var(--orange)"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+          <span class="quote-trust-text">No spam · No commitment · 100% free</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TRUST STRIP -->
+<div class="trust-strip" role="list" aria-label="Trust signals">
+  <div class="trust-item" role="listitem">
+    <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+    Regulated by IRA Kenya
+  </div>
+  <div class="trust-item" role="listitem">
+    <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+    A+ Financial Rating
+  </div>
+  <div class="trust-item" role="listitem">
+    <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12,6 12,12 16,14"/></svg>
+    24/7 Claims Support
+  </div>
+  <div class="trust-item" role="listitem">
+    <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 1 0 10 10A10 10 0 0 0 12 2zm0 18a8 8 0 1 1 8-8 8 8 0 0 1-8 8z"/><path d="M12 6v6l4 2"/></svg>
+    No Claim Bonus
+  </div>
+  <div class="trust-item" role="listitem">
+    <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+    Bank-level Security
+  </div>
+</div>
+
+<!-- PRODUCTS -->
+<section id="products" aria-labelledby="products-heading">
+  <div class="section">
+    <p class="section-label">Our Insurance Plans</p>
+    <h2 class="section-title reveal" id="products-heading">Coverage for every<br>stage of life</h2>
+    <p class="section-sub reveal">From your first policy to full family protection — we have a plan built for you.</p>
+
+    <div class="products-grid">
+
+      <article class="product-card reveal" tabindex="0" aria-label="Health Insurance plan">
+        <div class="product-icon product-icon-default" aria-hidden="true">🏥</div>
+        <h3 class="product-title">Health Insurance</h3>
+        <p class="product-desc">Comprehensive inpatient and outpatient cover with access to 2,000+ hospitals across Kenya.</p>
+        <ul class="product-features" aria-label="Features">
+          <li>Inpatient & Outpatient Cover</li>
+          <li>Dental & Optical included</li>
+          <li>Maternity Benefits</li>
+          <li>Emergency Evacuation</li>
+        </ul>
+        <p class="product-from">From as little as</p>
+        <p class="product-price">KES 2,500 <span>/ month</span></p>
+        <button class="btn-product btn-product-default" onclick="openModal('quote')">Get Health Quote</button>
+      </article>
+
+      <article class="product-card featured reveal reveal-delay-1" tabindex="0" aria-label="Life Insurance plan — Most Popular">
+        <span class="product-badge" aria-label="Most popular plan">Most Popular</span>
+        <div class="product-icon product-icon-featured" aria-hidden="true">❤️</div>
+        <h3 class="product-title">Life Insurance</h3>
+        <p class="product-desc">Give your family financial security with flexible term life and whole life policies.</p>
+        <ul class="product-features" aria-label="Features">
+          <li>Death & TPD Benefit</li>
+          <li>Critical Illness Rider</li>
+          <li>Premium Waiver Benefit</li>
+          <li>Cash Value Accumulation</li>
+        </ul>
+        <p class="product-from" style="color:rgba(255,255,255,0.4)">From as little as</p>
+        <p class="product-price">KES 1,800 <span style="color:rgba(255,255,255,0.4)">/ month</span></p>
+        <button class="btn-product btn-product-featured" onclick="openModal('quote')">Get Life Quote</button>
+      </article>
+
+      <article class="product-card reveal reveal-delay-2" tabindex="0" aria-label="Motor Insurance plan">
+        <div class="product-icon product-icon-default" aria-hidden="true">🚗</div>
+        <h3 class="product-title">Motor Insurance</h3>
+        <p class="product-desc">Comprehensive and third-party cover for private cars, PSVs, and commercial vehicles.</p>
+        <ul class="product-features" aria-label="Features">
+          <li>Comprehensive Cover</li>
+          <li>Roadside Assistance 24/7</li>
+          <li>Windscreen & Radio Cover</li>
+          <li>Courtesy Car Provided</li>
+        </ul>
+        <p class="product-from">From as little as</p>
+        <p class="product-price">KES 3,200 <span>/ month</span></p>
+        <button class="btn-product btn-product-default" onclick="openModal('quote')">Get Motor Quote</button>
+      </article>
+
+      <article class="product-card reveal reveal-delay-3" tabindex="0" aria-label="Home Insurance plan">
+        <div class="product-icon product-icon-default" aria-hidden="true">🏠</div>
+        <h3 class="product-title">Home Insurance</h3>
+        <p class="product-desc">Protect your home's structure and contents from fire, theft, floods and more.</p>
+        <ul class="product-features" aria-label="Features">
+          <li>Building & Contents Cover</li>
+          <li>All-risk Cover Available</li>
+          <li>Domestic Liability</li>
+          <li>Alternative Accommodation</li>
+        </ul>
+        <p class="product-from">From as little as</p>
+        <p class="product-price">KES 1,200 <span>/ month</span></p>
+        <button class="btn-product btn-product-default" onclick="openModal('quote')">Get Home Quote</button>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<!-- STATS -->
+<div class="stats-section" aria-label="Company statistics">
+  <div class="stats-inner" role="list">
+    <div class="stat reveal" role="listitem">
+      <span class="stat-val" id="sv1">0</span>
+      <span class="stat-label">Policies Sold</span>
+    </div>
+    <div class="stat-divider"></div>
+    <div class="stat reveal reveal-delay-1" role="listitem">
+      <span class="stat-val" id="sv2">0%</span>
+      <span class="stat-label">Claims Approval Rate</span>
+    </div>
+    <div class="stat-divider"></div>
+    <div class="stat reveal reveal-delay-2" role="listitem">
+      <span class="stat-val" id="sv3">0</span>
+      <span class="stat-label">Hospital Partners</span>
+    </div>
+    <div class="stat-divider"></div>
+    <div class="stat reveal reveal-delay-3" role="listitem">
+      <span class="stat-val" id="sv4">0</span>
+      <span class="stat-label">Years of Trust</span>
+    </div>
+  </div>
+</div>
+
+<!-- HOW IT WORKS -->
+<div class="how-section" id="how">
+  <div class="how-inner">
+    <p class="section-label">How It Works</p>
+    <h2 class="section-title reveal">Covered in 4 simple steps</h2>
+    <p class="section-sub reveal">No paperwork mountains. No confusing jargon. Just straightforward protection.</p>
+
+    <div class="steps">
+      <div class="step reveal">
+        <div class="step-num" aria-hidden="true">1</div>
+        <h3 class="step-title">Get a Quote</h3>
+        <p class="step-text">Answer a few simple questions online or speak to an advisor — we'll find the right cover at the right price for you.</p>
+      </div>
+      <div class="step reveal reveal-delay-1">
+        <div class="step-num" aria-hidden="true">2</div>
+        <h3 class="step-title">Choose Your Plan</h3>
+        <p class="step-text">Compare clear, side-by-side plan options with no hidden fees. Customise your excess and add-ons to suit your budget.</p>
+      </div>
+      <div class="step reveal reveal-delay-2">
+        <div class="step-num" aria-hidden="true">3</div>
+        <h3 class="step-title">Pay Securely</h3>
+        <p class="step-text">Pay monthly or annually via M-Pesa, card or bank transfer. Your policy is live the same day.</p>
+      </div>
+      <div class="step reveal reveal-delay-3">
+        <div class="step-num" aria-hidden="true">4</div>
+        <h3 class="step-title">Claim With Ease</h3>
+        <p class="step-text">Submit claims via our app or website. Our team processes 98% of claims within 24 hours — no hassle.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- TESTIMONIALS -->
+<section id="testimonials" aria-labelledby="testimonials-heading">
+  <div class="section">
+    <p class="section-label">Customer Stories</p>
+    <h2 class="section-title reveal" id="testimonials-heading">Trusted by 500,000<br>Kenyan families</h2>
+    <p class="section-sub reveal">Real people. Real protection. Real peace of mind.</p>
+
+    <div class="testimonials-grid">
+      <article class="testimonial-card reveal" aria-label="Testimonial from Amara W.">
+        <div class="testimonial-stars" aria-label="5 out of 5 stars">
+          <span class="star" aria-hidden="true">★</span><span class="star" aria-hidden="true">★</span><span class="star" aria-hidden="true">★</span><span class="star" aria-hidden="true">★</span><span class="star" aria-hidden="true">★</span>
+        </div>
+        <p class="testimonial-text">"When my husband was hospitalised, ShieldLife approved our claim within 18 hours. The caseworker called us personally. I've never felt so supported by any company."</p>
+        <div class="testimonial-author">
+          <div class="author-avatar" aria-hidden="true">AW</div>
+          <div>
+            <p class="author-name">Amara Waweru</p>
+            <p class="author-info">Health Insurance · Nairobi</p>
+          </div>
+        </div>
+      </article>
+
+      <article class="testimonial-card reveal reveal-delay-1" aria-label="Testimonial from David M.">
+        <div class="testimonial-stars" aria-label="5 out of 5 stars">
+          <span class="star" aria-hidden="true">★</span><span class="star" aria-hidden="true">★</span><span class="star" aria-hidden="true">★</span><span class="star" aria-hidden="true">★</span><span class="star" aria-hidden="true">★</span>
+        </div>
+        <p class="testimonial-text">"I compared five insurers before choosing ShieldLife. The pricing was the clearest — what you see is what you pay. No surprise fees at renewal. Brilliant."</p>
+        <div class="testimonial-author">
+          <div class="author-avatar" aria-hidden="true">DM</div>
+          <div>
+            <p class="author-name">David Mutua</p>
+            <p class="author-info">Motor Insurance · Mombasa</p>
+          </div>
+        </div>
+      </article>
+
+      <article class="testimonial-card reveal reveal-delay-2" aria-label="Testimonial from Grace N.">
+        <div class="testimonial-stars" aria-label="5 out of 5 stars">
+          <span class="star" aria-hidden="true">★</span><span class="star" aria-hidden="true">★</span><span class="star" aria-hidden="true">★</span><span class="star" aria-hidden="true">★</span><span class="star" aria-hidden="true">★</span>
+        </div>
+        <p class="testimonial-text">"Got my whole family covered in 20 minutes online. The app makes it so easy to check my policy, add dependants, and submit any claims. Incredibly convenient."</p>
+        <div class="testimonial-author">
+          <div class="author-avatar" aria-hidden="true">GN</div>
+          <div>
+            <p class="author-name">Grace Ndegwa</p>
+            <p class="author-info">Life Insurance · Kisumu</p>
+          </div>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<div style="background:var(--off-white);padding:100px 0;" id="faq">
+  <div class="section" style="padding-top:0;padding-bottom:0">
+    <p class="section-label">FAQs</p>
+    <h2 class="section-title reveal">Answers to common<br>questions</h2>
+    <p class="section-sub reveal" style="margin-bottom:40px">Can't find your answer? <a href="#contact" style="color:var(--orange);text-decoration:none;font-weight:600">Contact our team →</a></p>
+
+    <div class="faq-list" role="list">
+      <div class="faq-item" role="listitem">
+        <button class="faq-trigger" aria-expanded="false" onclick="toggleFaq(this)">
+          How quickly can I get covered?
+          <span class="faq-icon" aria-hidden="true">+</span>
+        </button>
+        <div class="faq-answer" aria-hidden="true">Coverage can begin the same day you apply. Once you complete your application and make your first payment, your policy is active immediately. You'll receive your policy documents by email within 2 hours.</div>
+      </div>
+      <div class="faq-item" role="listitem">
+        <button class="faq-trigger" aria-expanded="false" onclick="toggleFaq(this)">
+          How do I make a claim?
+          <span class="faq-icon" aria-hidden="true">+</span>
+        </button>
+        <div class="faq-answer" aria-hidden="true">You can submit a claim through our mobile app, website, or by calling our 24/7 claims line. Most claims are assessed within 24 hours. For complex claims, a dedicated case manager will be assigned to guide you through the entire process.</div>
+      </div>
+      <div class="faq-item" role="listitem">
+        <button class="faq-trigger" aria-expanded="false" onclick="toggleFaq(this)">
+          Can I cancel my policy at any time?
+          <span class="faq-icon" aria-hidden="true">+</span>
+        </button>
+        <div class="faq-answer" aria-hidden="true">Yes. You can cancel your policy at any time with no cancellation penalty. If you cancel within 14 days of taking out a new policy and no claims have been made, you'll receive a full refund. After 14 days, a pro-rated refund applies.</div>
+      </div>
+      <div class="faq-item" role="listitem">
+        <button class="faq-trigger" aria-expanded="false" onclick="toggleFaq(this)">
+          What payment methods are accepted?
+          <span class="faq-icon" aria-hidden="true">+</span>
+        </button>
+        <div class="faq-answer" aria-hidden="true">We accept M-Pesa, Visa/Mastercard debit and credit cards, and direct bank transfers. You can set up automatic monthly payments or pay annually for a 10% discount. All transactions are secured with 256-bit encryption.</div>
+      </div>
+      <div class="faq-item" role="listitem">
+        <button class="faq-trigger" aria-expanded="false" onclick="toggleFaq(this)">
+          Are pre-existing conditions covered?
+          <span class="faq-icon" aria-hidden="true">+</span>
+        </button>
+        <div class="faq-answer" aria-hidden="true">Coverage for pre-existing conditions depends on the plan and the condition. Many chronic conditions are covered after a 12-month waiting period. Our health advisors can review your specific situation and recommend the most appropriate plan during your free consultation.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- CTA STRIP -->
+<div class="cta-section" id="contact">
+  <div class="cta-glow" aria-hidden="true"></div>
+  <div class="cta-inner">
+    <div>
+      <h2 class="cta-title reveal">Ready to protect<br>what <em>matters</em>?</h2>
+      <p class="cta-sub reveal">Join half a million Kenyans who trust ShieldLife. Get your personalised quote in under 2 minutes — no commitment required.</p>
+    </div>
+    <div class="cta-buttons reveal">
+      <button class="btn-cta-main" onclick="openModal('quote')">Get My Free Quote</button>
+      <button class="btn-cta-ghost">Talk to an Advisor</button>
+    </div>
+  </div>
+</div>
+
+</main>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-main">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="#" class="nav-logo" style="gap:10px" aria-label="ShieldLife home">
+          <div class="logo-mark" aria-hidden="true">🛡️</div>
+          <span class="logo-text">Shield<span>Life</span></span>
+        </a>
+        <p class="footer-brand-desc">Protecting Kenyan families and businesses since 2003. Regulated by the Insurance Regulatory Authority of Kenya.</p>
+        <div class="footer-social" role="list" aria-label="Social media links">
+          <a class="social-btn" href="#" role="listitem" aria-label="Facebook">f</a>
+          <a class="social-btn" href="#" role="listitem" aria-label="Twitter/X">𝕏</a>
+          <a class="social-btn" href="#" role="listitem" aria-label="LinkedIn">in</a>
+          <a class="social-btn" href="#" role="listitem" aria-label="Instagram">◎</a>
+        </div>
+      </div>
+
+      <div>
+        <p class="footer-col-title">Products</p>
+        <ul class="footer-links">
+          <li><a href="#">Health Insurance</a></li>
+          <li><a href="#">Life Insurance</a></li>
+          <li><a href="#">Motor Insurance</a></li>
+          <li><a href="#">Home Insurance</a></li>
+          <li><a href="#">Business Insurance</a></li>
+          <li><a href="#">Travel Insurance</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <p class="footer-col-title">Company</p>
+        <ul class="footer-links">
+          <li><a href="#">About Us</a></li>
+          <li><a href="#">Careers</a></li>
+          <li><a href="#">News & Press</a></li>
+          <li><a href="#">Sustainability</a></li>
+          <li><a href="#">Partner With Us</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <p class="footer-col-title">Support</p>
+        <ul class="footer-links">
+          <li><a href="#">Claims Portal</a></li>
+          <li><a href="#">FAQs</a></li>
+          <li><a href="#">Find a Hospital</a></li>
+          <li><a href="#">Make a Payment</a></li>
+          <li><a href="#">1-800-123-4567</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <p class="footer-bottom-left">© 2026 ShieldLife Insurance Ltd. All rights reserved. IRA Licence No. IRA/A/004.</p>
+      <nav class="footer-bottom-links" aria-label="Legal links">
+        <a href="#">Privacy Policy</a>
+        <a href="#">Terms of Service</a>
+        <a href="#">Cookie Policy</a>
+        <a href="#">Accessibility</a>
+      </nav>
+    </div>
+  </div>
+</footer>
+
+<!-- MODAL -->
+<div class="modal-overlay" id="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title" onclick="closeModalOutside(event)">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal()" aria-label="Close">✕</button>
+    <div class="modal-icon" aria-hidden="true" id="modal-icon">🛡️</div>
+    <h2 class="modal-title" id="modal-title">Get a Free Quote</h2>
+    <p class="modal-sub" id="modal-sub">Tell us a little about yourself and we'll prepare a personalised quote within minutes.</p>
+    <div class="modal-form" id="modal-form"></div>
+  </div>
+</div>
+
+<script>
+/* ─── NAV SCROLL ─── */
+window.addEventListener('scroll', () => {
+  document.getElementById('mainNav').classList.toggle('scrolled', window.scrollY > 30);
+
+  const sections = ['products','how','testimonials','faq','contact'];
+  const scrollY = window.scrollY + 120;
+  sections.forEach(id => {
+    const el = document.getElementById(id);
+    if (!el) return;
+    const top = el.offsetTop, bottom = top + el.offsetHeight;
+    const link = document.querySelector(`.nav-links a[href="#${id}"]`);
+    if (link) link.classList.toggle('active', scrollY >= top && scrollY < bottom);
+  });
+}, { passive: true });
+
+/* ─── MOBILE MENU ─── */
+function toggleMenu(btn) {
+  btn.classList.toggle('open');
+  const open = btn.classList.contains('open');
+  btn.setAttribute('aria-expanded', open);
+  document.getElementById('mobileMenu').classList.toggle('open', open);
+}
+function closeMobile() {
+  document.querySelector('.hamburger').classList.remove('open');
+  document.getElementById('mobileMenu').classList.remove('open');
+}
+
+/* ─── SEARCH ─── */
+const plans = [
+  { icon:'🏥', name:'Health Insurance', desc:'Inpatient & outpatient cover' },
+  { icon:'❤️', name:'Life Insurance', desc:'Term & whole life policies' },
+  { icon:'🚗', name:'Motor Insurance', desc:'Comprehensive vehicle cover' },
+  { icon:'🏠', name:'Home Insurance', desc:'Building & contents protection' },
+  { icon:'💼', name:'Business Insurance', desc:'SME & corporate solutions' },
+  { icon:'✈️', name:'Travel Insurance', desc:'Single trip & annual cover' },
+];
+
+const searchInput = document.getElementById('searchInput');
+const searchDd = document.getElementById('searchDd');
+
+searchInput.addEventListener('input', function () {
+  const q = this.value.trim().toLowerCase();
+  if (!q) { searchDd.classList.remove('open'); return; }
+  const hits = plans.filter(p => p.name.toLowerCase().includes(q) || p.desc.toLowerCase().includes(q));
+  searchDd.innerHTML = hits.length
+    ? hits.map(p => `<div class="search-dd-item" onclick="searchDd.classList.remove('open');searchInput.value=''" role="option" tabindex="0"><div class="search-dd-icon">${p.icon}</div><div><div style="font-weight:600;color:var(--black)">${p.name}</div><div style="font-size:0.78rem;color:var(--grey)">${p.desc}</div></div></div>`).join('')
+    : `<p style="font-size:0.85rem;color:var(--grey);padding:10px">No results found.</p>`;
+  searchDd.classList.add('open');
+});
+
+document.addEventListener('click', e => {
+  if (!e.target.closest('.search-wrap')) searchDd.classList.remove('open');
+});
+
+/* ─── QUOTE FORM SIMULATION ─── */
+function simulateQuote(btn) {
+  btn.textContent = 'Calculating…';
+  btn.style.opacity = '0.7';
+  setTimeout(() => {
+    btn.textContent = '✓ Quote Ready — Check Email!';
+    btn.style.background = '#1A1A1A';
+    btn.style.opacity = '1';
+    setTimeout(() => { btn.textContent = 'Calculate My Premium →'; btn.style.background = ''; }, 3000);
+  }, 1800);
+}
+
+/* ─── MODAL ─── */
+const modalConfigs = {
+  quote: {
+    icon: '🛡️',
+    title: 'Get Your Free Quote',
+    sub: 'No commitment. No spam. Your personalised quote in under 2 minutes.',
+    form: `
+      <div><label class="ml" for="m-name">Full Name</label><input type="text" class="mi" id="m-name" placeholder="Jane Doe" required></div>
+      <div><label class="ml" for="m-phone">Phone Number</label><input type="tel" class="mi" id="m-phone" placeholder="+254 700 000 000" required></div>
+      <div><label class="ml" for="m-plan">Plan Interested In</label>
+        <select class="mi" id="m-plan" style="appearance:none;cursor:pointer">
+          <option value="">Choose a plan…</option>
+          <option>Health Insurance</option>
+          <option>Life Insurance</option>
+          <option>Motor Insurance</option>
+          <option>Home Insurance</option>
+        </select>
+      </div>
+      <button class="btn-modal" onclick="submitModal(this)">Request My Quote →</button>
+    `
+  },
+  login: {
+    icon: '🔐',
+    title: 'Welcome Back',
+    sub: 'Log in to manage your policies, view claims, and update your details.',
+    form: `
+      <div><label class="ml" for="l-email">Email Address</label><input type="email" class="mi" id="l-email" placeholder="you@example.com" required></div>
+      <div><label class="ml" for="l-pw">Password</label><input type="password" class="mi" id="l-pw" placeholder="••••••••" required></div>
+      <button class="btn-modal" onclick="submitModal(this)">Log In →</button>
+      <p style="text-align:center;font-size:0.82rem;color:var(--grey);margin-top:8px"><a href="#" style="color:var(--orange);text-decoration:none;font-weight:600">Forgot password?</a></p>
+    `
+  }
+};
+
+function openModal(type = 'quote') {
+  const cfg = modalConfigs[type];
+  document.getElementById('modal-icon').textContent = cfg.icon;
+  document.getElementById('modal-title').textContent = cfg.title;
+  document.getElementById('modal-sub').textContent = cfg.sub;
+  document.getElementById('modal-form').innerHTML = cfg.form;
+  document.getElementById('modal').classList.add('open');
+  const first = document.querySelector('#modal-form input');
+  if (first) setTimeout(() => first.focus(), 100);
+}
+function closeModal() { document.getElementById('modal').classList.remove('open'); }
+function closeModalOutside(e) { if (e.target === document.getElementById('modal')) closeModal(); }
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModal(); });
+
+function submitModal(btn) {
+  btn.textContent = 'Sending…';
+  btn.style.opacity = '0.7';
+  setTimeout(() => {
+    btn.textContent = '✓ Done! We\'ll be in touch shortly.';
+    btn.style.opacity = '1';
+    btn.style.background = '#1A1A1A';
+    setTimeout(closeModal, 2200);
+  }, 1600);
+}
+
+/* ─── FAQ ─── */
+function toggleFaq(trigger) {
+  const item = trigger.closest('.faq-item');
+  const isOpen = item.classList.contains('open');
+  document.querySelectorAll('.faq-item.open').forEach(i => {
+    i.classList.remove('open');
+    i.querySelector('.faq-trigger').setAttribute('aria-expanded', 'false');
+    i.querySelector('.faq-answer').setAttribute('aria-hidden', 'true');
+  });
+  if (!isOpen) {
+    item.classList.add('open');
+    trigger.setAttribute('aria-expanded', 'true');
+    item.querySelector('.faq-answer').setAttribute('aria-hidden', 'false');
+  }
+}
+
+/* ─── SCROLL REVEAL ─── */
+function initReveal() {
+  const items = document.querySelectorAll('.reveal');
+  if ('IntersectionObserver' in window) {
+    const obs = new IntersectionObserver(entries => {
+      entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); obs.unobserve(e.target); } });
+    }, { threshold: 0.1 });
+    items.forEach(i => obs.observe(i));
+  } else {
+    items.forEach(i => i.classList.add('visible'));
+  }
+}
+initReveal();
+
+/* ─── COUNTER ANIMATION ─── */
+function animateCount(el, target, suffix = '', prefix = '') {
+  let start = 0;
+  const duration = 1800;
+  const startTime = performance.now();
+  function step(now) {
+    const pct = Math.min((now - startTime) / duration, 1);
+    const ease = 1 - Math.pow(1 - pct, 3);
+    const val = Math.round(ease * target);
+    el.textContent = (prefix || '') + (val >= 1000 ? (val / 1000).toFixed(val % 1000 === 0 ? 0 : 1) + 'K+' : val) + (suffix || '');
+    if (pct < 1) requestAnimationFrame(step);
+    else el.textContent = (prefix || '') + (target >= 1000 ? (target / 1000).toFixed(0) + 'K+' : target) + (suffix || '');
+  }
+  requestAnimationFrame(step);
+}
+
+let counted = false;
+const statsObs = new IntersectionObserver(entries => {
+  if (entries[0].isIntersecting && !counted) {
+    counted = true;
+    animateCount(document.getElementById('sv1'), 500000);
+    setTimeout(() => {
+      const el = document.getElementById('sv2');
+      let n = 0; const iv = setInterval(() => { n += 2; el.textContent = n + '%'; if (n >= 98) { el.textContent = '98.4%'; clearInterval(iv); } }, 20);
+    }, 200);
+    animateCount(document.getElementById('sv3'), 2000);
+    animateCount(document.getElementById('sv4'), 22);
+  }
+}, { threshold: 0.3 });
+statsObs.observe(document.querySelector('.stats-section'));
+</script>
+
+</body>
+</html>
